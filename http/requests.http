@@ -1,0 +1,11 @@
+###
+GET http://localhost:8080/api/computers
+
+###
+GET http://localhost:8080/api/computers/1
+
+###
+GET http://localhost:8080/api/computers/2
+
+###
+GET http://localhost:8080/api/computers/1111
