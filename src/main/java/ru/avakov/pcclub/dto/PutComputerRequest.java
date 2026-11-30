@@ -5,7 +5,7 @@ import ru.avakov.pcclub.entity.Zone;
 
 import java.math.BigDecimal;
 
-public record UpdateComputerRequest(
+public record PutComputerRequest(
         @NotBlank(message = "Номер компьютера не может быть пустым")
         @Size(max = 20, message = "Номер не может быть длиннее 20 симв.")
         String number,

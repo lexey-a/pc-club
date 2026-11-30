@@ -1,11 +1,137 @@
-###
+### корректный запрос, получение списка ПК
 GET http://localhost:8080/api/computers
 
-###
+### корректный запрос, получение ПК по id 1
 GET http://localhost:8080/api/computers/1
 
-###
+### корректный запрос, получение ПК по id 2
 GET http://localhost:8080/api/computers/2
 
-###
+### некорректный id, получение ПК по несуществующему id
 GET http://localhost:8080/api/computers/1111
+
+### корректный запрос post нового ПК
+POST http://localhost:8080/api/computers
+Content-Type: application/json
+
+{
+  "number": "A-06",
+  "zone": "BASE",
+  "hourlyPrice": 120.00
+}
+### корректный запрос post нового ПК
+POST http://localhost:8080/api/computers
+Content-Type: application/json
+
+{
+  "number": "A-07",
+  "zone": "BASE",
+  "hourlyPrice": 102.00
+}
+### некорректный запрос, post нового ПК (компьютер с таким номером уже существует)
+POST http://localhost:8080/api/computers
+Content-Type: application/json
+
+{
+  "number": "A-01",
+  "zone": "VIP",
+  "hourlyPrice": 200.00
+}
+### некорректный post запрос по валидации номера и цены
+POST http://localhost:8080/api/computers
+Content-Type: application/json
+
+{
+  "number": "123456789123456789123456789",
+  "zone": "BASE",
+  "hourlyPrice": -1
+}
+### некорректный post зпрос без поля зоны
+POST http://localhost:8080/api/computers
+Content-Type: application/json
+
+{
+  "number": "A-07",
+  "hourlyPrice": 100.00
+}
+### корректный запрос на обновление всех полей компьютера по id
+PUT http://localhost:8080/api/computers/10
+Content-Type: application/json
+
+{
+  "number": "A-04",
+  "zone": "VIP",
+  "hourlyPrice": 99.00
+}
+### корректный запрос на обновление всех полей компьютера по id с сохранение номера
+PUT http://localhost:8080/api/computers/10
+Content-Type: application/json
+
+{
+  "number": "A-04",
+  "zone": "BASE",
+  "hourlyPrice": 109.00
+}
+### некорректный (нет поля) запрос на обновление всех полей компьютера по id
+PUT http://localhost:8080/api/computers/10
+Content-Type: application/json
+
+{
+  "number": "A-09",
+  "hourlyPrice": 109.00
+}
+### некорректный (несущ. id) запрос на обновление всех полей компьютера по id
+PUT http://localhost:8080/api/computers/21122112
+Content-Type: application/json
+
+{
+  "number": "A-09",
+  "zone": "BASE",
+  "hourlyPrice": 109.00
+}
+### корректный запрос на обновление части полей компьютера по id
+PATCH http://localhost:8080/api/computers/10
+Content-Type: application/json
+
+{
+  "number": "A-10",
+  "hourlyPrice": 111.00
+}
+### корректный запрос на обновление части полей компьютера по id с сохранением номера
+PATCH http://localhost:8080/api/computers/10
+Content-Type: application/json
+
+{
+  "number": "A-10",
+  "zone": "VIP"
+}
+### пустой запрос на обновление части полей компьютера по id
+PATCH http://localhost:8080/api/computers/10
+Content-Type: application/json
+
+{
+
+}
+### некорректный запрос (несущ. id) на обновление части полей компьютера по id
+PATCH http://localhost:8080/api/computers/21122112
+Content-Type: application/json
+
+{
+  "number": "A-10",
+  "zone": "VIP"
+}
+### корректный запрос post нового ПК
+POST http://localhost:8080/api/computers
+Content-Type: application/json
+
+{
+  "number": "A-99",
+  "zone": "BASE",
+  "hourlyPrice": 120.00
+}
+
+### корректный запрос удаления ПК
+DELETE http://localhost:8080/api/computers/11
+### некорректный запрос удаления ПК
+DELETE http://localhost:8080/api/computers/111212
+

@@ -6,5 +6,5 @@ import ru.avakov.pcclub.entity.Computer;
 
 @Repository
 public interface ComputerRepository extends JpaRepository<Computer, Long> { // <Сущность, первичный ключ>
-
+    boolean existsByNumber(String number);
 }

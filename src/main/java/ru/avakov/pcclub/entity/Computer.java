@@ -1,6 +1,8 @@
 package ru.avakov.pcclub.entity;
 
 import jakarta.persistence.*;
+import org.springframework.beans.factory.annotation.Autowired;
+
 import java.math.BigDecimal;
 import java.time.Instant;
 
@@ -8,6 +10,18 @@ import java.time.Instant;
 // Hibernate ищет таблицу по имени класса
 @Table(name = "computers") // явно указывается нужная таблица
 public class Computer {
+
+    public Computer() {
+
+    }
+
+    public Computer(String number, Zone zone, BigDecimal hourlyPrice) {
+        this.number = number;
+        this.zone = zone;
+        status = ComputerStatus.AVAILABLE;
+        this.hourlyPrice = hourlyPrice;
+        createdAt = Instant.now();
+    }
 
     @Id // первичный ключ
     @GeneratedValue(strategy = GenerationType.IDENTITY) // значение генерирует БД
