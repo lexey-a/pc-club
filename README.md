@@ -25,8 +25,8 @@
 docker compose up -d
 
 # 2. Запуск приложения
-./mvnw spring-boot:run        Linux
-mvnw.cmd spring-boot:run      Windows
+- ./mvnw spring-boot:run        #Linux
+- mvnw.cmd spring-boot:run      #Windows cmd
 
 Приложение: http://localhost:8080
 
@@ -144,4 +144,4 @@ src/test/java/ru/avakovip/pcclub/
 - Клиенты и тарифы
 - Глобальный обработчик ошибок
 - Аутентификация и роли
-- OpenAPI, Docker-образ приложения
+- OpenAPI, Docker-образ
