@@ -41,7 +41,7 @@ public class ComputerService {
         Optional<Computer> computer = computerRepository.findById(id); // компьютер с конкретным id (в optional обертке)
 
         if (computer.isEmpty()) { // проверка, есть ли в обертке компьютер
-            throw new ComputerNotFoundException(id);
+            throw new ComputerNotFoundException(id); // 404
         }
 
         return computerMapper.toResponse(computer.get()); // если не вылетело исключение, вынимаем компьютер из обертки и преобразуем в дто через маппер
@@ -51,7 +51,7 @@ public class ComputerService {
     public ComputerResponse create(String number, Zone zone, BigDecimal hourlyPrice){
 
         if (computerRepository.existsByNumber(number)) {
-            throw new ComputerNumberAlreadyExistException(number);
+            throw new ComputerNumberAlreadyExistException(number); //409
         }
 
         return computerMapper.toResponse(computerRepository.save(new Computer(number, zone, hourlyPrice)));
@@ -62,7 +62,7 @@ public class ComputerService {
         Optional<Computer> computerOptional = computerRepository.findById(id);
 
         if (computerOptional.isEmpty()) {
-            throw new ComputerNotFoundException(id);
+            throw new ComputerNotFoundException(id); // 404
         }
 
         Computer computer=computerOptional.get();
@@ -70,7 +70,7 @@ public class ComputerService {
         if (number != null){
 
             if (!computer.getNumber().equals(number) && computerRepository.existsByNumber(number)){
-                throw new ComputerNumberAlreadyExistException(number);
+                throw new ComputerNumberAlreadyExistException(number); // 409
             }
 
             computer.setNumber(number);
@@ -92,13 +92,13 @@ public class ComputerService {
         Optional<Computer> computerOptional = computerRepository.findById(id);
 
         if (computerOptional.isEmpty()) {
-            throw new ComputerNotFoundException(id);
+            throw new ComputerNotFoundException(id); // 404
         }
 
         Computer computer = computerOptional.get();
 
         if (computer.getStatus() == ComputerStatus.OCCUPIED) {
-            throw new ComputerIsOccupiedNowException(id, computer.getNumber());
+            throw new ComputerIsOccupiedNowException(id, computer.getNumber()); // 409
         }
 
         computerRepository.delete(computer);
