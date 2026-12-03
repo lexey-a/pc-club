@@ -134,4 +134,18 @@ Content-Type: application/json
 DELETE http://localhost:8080/api/computers/11
 ### некорректный запрос удаления ПК
 DELETE http://localhost:8080/api/computers/111212
+### корректный запрос на создание сессии
+POST http://localhost:8080/api/sessions
+Content-Type: application/json
+
+{
+  "computerId": 5
+}
+### некорректный запрос на создание сессии (компьютер занят в открытой сессии)
+POST http://localhost:8080/api/sessions
+Content-Type: application/json
+
+{
+  "computerId": 1
+}
 
