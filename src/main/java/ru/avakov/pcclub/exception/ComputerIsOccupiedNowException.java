@@ -5,7 +5,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 
 @ResponseStatus(HttpStatus.CONFLICT)
 public class ComputerIsOccupiedNowException extends RuntimeException {
-    public ComputerIsOccupiedNowException(Long id) {
-        super("Удалить компьютер с id= "+id+" нельзя. Его статус - занят клиентом");
+    public ComputerIsOccupiedNowException(Long id, String number) {
+        super("Компьютер с id= "+id+" и number = "+number+" занят клиентом");
     }
 }
