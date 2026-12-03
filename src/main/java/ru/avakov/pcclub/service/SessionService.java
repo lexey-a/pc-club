@@ -1,7 +1,5 @@
 package ru.avakov.pcclub.service;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.avakov.pcclub.dto.SessionResponse;
@@ -19,7 +17,6 @@ import java.util.Optional;
 
 @Service
 public class SessionService {
-    private static final Logger log = LoggerFactory.getLogger(SessionService.class);
     private final SessionRepository sessionRepository;
     private final ComputerRepository computerRepository;
     private final SessionMapper sessionMapper;
