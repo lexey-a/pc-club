@@ -1,8 +1,6 @@
 package ru.avakov.pcclub.service;
 
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.avakov.pcclub.dto.ComputerResponse;
@@ -16,7 +14,6 @@ import ru.avakov.pcclub.mapper.ComputerMapper;
 import ru.avakov.pcclub.repository.ComputerRepository;
 
 import java.math.BigDecimal;
-import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
@@ -101,7 +98,7 @@ public class ComputerService {
         Computer computer = computerOptional.get();
 
         if (computer.getStatus() == ComputerStatus.OCCUPIED) {
-            throw new ComputerIsOccupiedNowException(id);
+            throw new ComputerIsOccupiedNowException(id, computer.getNumber());
         }
 
         computerRepository.delete(computer);
